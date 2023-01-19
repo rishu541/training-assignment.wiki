@@ -4,12 +4,12 @@
 
 ### **Configuration**
 
-- Git configuration contains necessary information to work on git VCS it contains rules and defaut parameters for a lots of things like `username, email, defaultbranch, LFS filters` and many more.
+- Git configuration contains the necessary information to work on git VCS it contains rules and default parameters for a lot of things like `username, email, defaultbranch, LFS filters` and many more.
 
 **git-config**
 
-- It contain configurations from different scopes `system, global, local, worktree`. Each scope has its own configuration to works on.
-  We can set/add/unset confiuration using `git-config` command :
+- It contains configurations from different scopes `system, global, local, worktree`. Each scope has its configuration to work on.
+  We can set/add/unset configuration using the `git-config` command :
 
 ```js
 // command to set global username
@@ -18,34 +18,34 @@ git config --global user.name "rishu541"
 git config --global init.defaultbranch "main"
 ```
 
-Similary a lots of options are available to use with `git config` : [Click Here](https://git-scm.com/docs/git-config#OPTIONS)
+Similarly, a lot of options are available to use with `git config` : [Click Here](https://git-scm.com/docs/git-config#OPTIONS)
 
-> NOTE : We can also create your own git config [dotfile](https://www.freecodecamp.org/news/dotfiles-what-is-a-dot-file-and-how-to-create-it-in-mac-and-linux/) for personalized configs.
+> NOTE: We can also create your git config [dotfile](https://www.freecodecamp.org/news/dotfiles-what-is-a-dot-file-and-how-to-create-it-in-mac-and-linux/) for personalized configs.
 
 ### **Repository**
 
-Repository or repo is a kind of a bucket which maintains versions of same file user can move through these different versions.
+A repository or repo is a kind of bucket that maintains versions of the same file user can move through these different versions.
 There are two ways to create a repository
 
 - Create New Repo
 
-  We can create a empty repo using `git init` command in any directory
+  We can create an empty repo using the `git init` command in any directory
 
   Example [Click Here](https://git-scm.com/docs/git-init#_examples)
 
 - Clone a Repo
 
-  We can also clone or copy a existing repo using ` git clone [repo URL]`
+  We can also clone or copy an existing repo using ` git clone [repo URL]`
 
   Example [Click Here](https://git-scm.com/docs/git-clone#_examples)
 
 ### **Commit**
 
-Commit is used to reflect changes in the repo. There are severals ways to specific the files that are going to change.
+Commit is used to reflect changes in the repo. There are several ways to specify the files that are going to change.
 
 - using `git-add`
 - using `git-rm`
-- using arguments to `commit` command (git only gonna change the mentioned files).
+- using arguments to the `commit` command (git only gonna change the mentioned files).
 
 **Example**
 
@@ -55,72 +55,72 @@ git commit -a -m "My first commit"
 
 ### **Stages of a file**
 
-Every file in a repository stays in any of three stages before being under going git those three stages are:
+Every file in a repository stays in any of three stages before undergoing git those three stages are:
 
 1. Untracked
 2. Tracked
-3. Commited
+3. Committed
 
-to know the current stage of any file we use `git status` command file name
+to know the current stage of any file we use the `git status` command file name
 
 **Example:**
 
 ```js
 //stage of given file name
 git status filename
-//stage of entire directory
+//stage of an entire directory
 git status .
 ```
 
 1. **Untracked**
 
-    Untracked stage means git has no idea about the file in the directory we have to add that file or directory inside the repo.
+   The untracked stage means git has no idea about the file in the directory we have to add that file or directory inside the repo.
 
 2. **Staged**
 
-    Git has a staging area where are all the file being tracked and maintained.
-    A file is only gets commited if it is staged. To stage a file `git add` command is used
+   Git has a staging area where are all the files being tracked and maintained.
+   A file only gets committed if it is staged. To stage a file `git add` command is used
 
-    Example
+   Example
 
-    ```js
-        // stage the complete directory
-        git add .
-        // stage the specific file
-        git add [filename]
-    ```
+   ```js
+       // stage the complete directory
+       git add .
+       // stage the specific file
+       git add [filename]
+   ```
 
-3. **Commited**
+3. **Committed**
 
    The final stage is to commit all the changes that we have done git creates a log with and maintains a log for all the changes.
-   To commit a change we use `git commit` command
+   To commit a change we use the `git commit` command
 
-    Example
+   Example
 
-    ```js
-    //commit all the staged files
-    git commit -m "Commited"
-    //commit file that is mentioned
-    ```
+   ```js
+   //commit all the staged files
+   git commit -m "Committed"
+   //commit file that is mentioned
+   ```
 
 ### **.gitignore**
 
-It is dotfile which trackes all the file types (patterns) which we have to exclude from untracking.
-Basically it contains all the files which are meant to be ignored by the developers across the different versions of the repository.
+It is a dotfile that tracks all the file types (patterns) which we have to exclude from tracking.
+It contains all the files which are meant to be ignored by the developers across the different versions of the repository.
 
-What is meant to be inside the `.gitignore` file ?
+What is meant to be inside the `.gitignore` file?
 
 1. Patterns or files that all developers want to exclude to get cloned.
 
-   Example : `nodeModules` folder
+   Example: `node modules` folder
 
-2. Patterns are specific to a particular repository which contains some sensitive information of repository.
+2. Patterns are specific to a particular repository that contains some sensitive information of repository.
 
-   Example : `.env files` which usually contains key and access tokens.
+   Example: `.env files` which usually contain key and access tokens.
 
-3. Patterns and files which users want to ignore in all the situations.
+3. Patterns and files which users want to ignore in all situations.
 
-   Example : `.vscode` directory which contains settings related to vs code editor.
+   Example: `.vscode` directory which contains settings related to vs code editor.
 
    Example of a .gitignore file
 
@@ -133,9 +133,9 @@ What is meant to be inside the `.gitignore` file ?
 
 ### **Diffing**
 
-Diffing basically show difference between commits, indexes, branches, it is used to avoid conflicts and visually see the changes two vesions of file or directory.
+Diffing shows the difference between commits, indexes, and branches, it is used to avoid conflicts and visually see the changes in two versions of files or directories.
 
-- `git diff` is used to check difference betweent the two datasets like files, branches, indexes.
+- `git diff` is used to check the difference between the two datasets like files, branches, and indexes.
 
 ```js
 // display diff between file
@@ -146,9 +146,9 @@ git diff [branch1] [branch2]
 
 ### **Branching**
 
-git branch is a separate version of the main repository. Branching is used to create another version and to avoid unstable code to get merged into the main branch.
+git branch is a separate version of the main repository. Branching is used to create another version and to avoid unstable code getting merged into the main branch.
 
-`git branch` command lets to create, rename, list and delete branches.
+The `git branch` command lets to create, rename, list, and delete branches.
 **Example**
 
 ```js
@@ -162,15 +162,15 @@ git branch -m [newname]
 git branch -d [branchname]
 //deletes a branch
 git branch -D [branchname]
-//switchs the current branch
+//switches to a specified branch
 git checkout [branchname]
 ```
 
 ### **Log command**
 
-Git log command displays all the commits that are reachable by the following parent branch. The output is given in reverse chronological order by default.
+The Git log command displays all the commits that are reachable by the following parent branch. The output is given in reverse chronological order by default.
 
-`git log` command lets to view the commit logs.
+The `git log` command lets to view the commit logs.
 
 **Example**
 
@@ -186,20 +186,20 @@ git log [commit1]..[commit2]
 
 1. **Reset**
 
-   Reset is a complex tool for undoing changes. Unlike the checkout command its moves both `HEAD` and `Main` to the commit mentioned.
+The Reset is a complex tool for undoing changes. Unlike the checkout command, it moves both `HEAD` and `Main` to the commit mentioned.
 
-   There are three tree in git on which mainly the git reset works.
+There are three trees in git on which mainly the git reset works.
 
-   1. The Working Tree
-   2. Staging Index
-   3. Commit History
+1.  The Working Tree
+2.  Staging Index
+3.  Commit History
 
-   For each tree there are three different command options to add with `git-reset` to reset the commits.
-   ![](<https://wac-cdn.atlassian.com/dam/jcr:7fb4b5f7-a2cd-4cb7-9a32-456202499922/03%20(8).svg?cdnVersion=716>)
+For each tree, there are three command options to add with `git-reset` to reset the commits.
+![](<https://wac-cdn.atlassian.com/dam/jcr:7fb4b5f7-a2cd-4cb7-9a32-456202499922/03%20(8).svg?cdnVersion=716>)
 
 2. **Revert**
 
-   Revert is kind of _undo_ in git. Instead of removing the commit from the commit history. It creates a new commit with invert changes created by the old commit.
+   Revert is kind of _undo_ in git. Instead of removing the commit from the commit history. It creates a new commit with inverted changes created by the old commit.
 
    **Example**
 
@@ -210,7 +210,7 @@ git log [commit1]..[commit2]
 
 ### **Cherry Pick**
 
-Git Cherry Pick is a powerful command it picks commit by reference and append it to current working `HEAD`. It is kind of undoing the change.
+Git Cherry Pick is a powerful command it picks commit by reference and appends it to the current working `HEAD`. It is kind of undoing the change.
 
 **Example of cherry pick**
 
@@ -231,76 +231,99 @@ a - b - c - d   Main
 
 ### **Merge conflicts**
 
-Merge conflicts is occurs when two people have changed the same line sof code in the code base. Git tries to figure out how to automatically intregate new changes,if it fails conflict occurs.
+Merge conflicts occur when two people have changed the same lines of code in the code base. Git tries to figure out how to automatically integrate new changes, if it fails conflict occurs.
 
 A merge can enter into conflict only into two points:
 
-1.  At the start of merge
-    When there are pending changes in working directory or in staging area of the current project,then conflict occurs this confict can be solved by either commiting or stash all the changes.
-2.  Git fails during the merge
-   A failure during the merge means a conflict between the local branch and the branch getting merged. This conflict can be solved by understanding the conflict by developers.
+1. At the start of the merge
+   When there are pending changes in the working directory or in the staging area of the current project, conflict might occur that can be solved by either committing or stashing all the changes.
+2. Git fails during the merge
+   A failure during the merge means a conflict between the local branch and the branch getting merged. This conflict can be solved by understanding the conflict developers.
+
 ### **Stashing**
-Stash is place where you can switch context between the files. Git stash saves local modifications away and reverts the working directory to match the current commit.
 
-Stash come into picture when we have to switch between different context of code bases and do not want to create conflict.
+Stash is a place where you can switch contexts between the files. Git stash saves local modifications away and reverts the working directory to match the current commit.
 
-There are different command available to with stash
+Stash comes into the picture when we have to switch between the different contexts of code bases and do not want to create conflict.
+
+There are different commands available to stash
 **Example**
+
 ```js
- // to stash uncommited files
+ // to stash uncommitted files
  git stash
- // to insert into stash
+ // to insert into the stash
  git stash push
  // to re-apply stash
  git stash pop
  // to list stash file
  git stash list
- // to inspect stash file
+ // to inspect  stashed files
  git stash show
 ```
-### **Remote**
-In git the remote is concerned with the remote repository. In remote repository everyone pushes their changes.
 
-`git remote ` command use to create, view and delete connections with other repositories. 
+### **Remote**
+
+In Git, the remote is concerned with the remote repository. In a remote repository, everyone pushes their changes with pull requests.
+
+The `git remote ` command is used to create, view, and delete connections with other repositories.
 Examples:
+
 ```js
 //list the remote connection
  git remote -v
  //add remote connection
- git remote add [name] [url] 
- //remove remote connection
+ git remote add [name] [url]
+ //remove the remote connection
  git remote rn [name]
  //rename remote connection
  git remote rename [oldname] [newname]
 ```
+
 ### **Pull & Push**
-1. **Pull** 
 
-In git pull refers to fetch and download the changes from the remote repository to sync the local repository with remote.
+1. **Pull**
 
-   `git pull` internally uses `git fetch` and `git merge` command respectively i.e. first download all the commits changes and then merge remote refs and heads to local.
-   Example:
-   ```js
-   //pull data from remote
-   git pull
-   ```
+In git pull refers to fetching and downloading the changes from the remote repository to sync the local repository with the remote.
+
+`git pull` internally uses `git fetch` and `git merge` commands respectively i.e. first download all the commits changes and then merge remote refs and head to local.
+Example:
+
+```js
+//pull data from remote
+git pull
+```
+
 2. **Push**
 
-In git push refers to upload or send local commits to remote repository. For pushing there must be remote repositoies which can be added using `git remote` command. While pushing to remote repositories one should ensure that all the changes done aligns with the remote repository. Git rejects push which is a non-fast-forward push.
+In git push refers to uploading or sending local commits to the remote repository. For pushing there must be remote repositories that can be added using the `git remote` command. While pushing to remote repositories one should ensure that all the changes done aligns with the remote repository. Git rejects push which is a non-fast-forward push.
 Example:
+
 ```js
-//push the specificed branch
+//push the specific branch
 git push [remote] [branch]
 ```
+
 ### **GitHub & GitLab**
 
+GitHub and GitLab both are open source repository hosting platforms for programmers and developers. Both support the git version control system for working on the repository.
+
+**1. GitHub**
+
+The GitHub platform is owned by Microsoft and is not open source and has no built-in CI/CD for integration and delivery.
+
+**2.GitLab**
+
+The GitLab platform is built and owned by GitLab Inc. It is open source and supports built-in CI/CD with the third party.
 
 ### **Merge Request**
-1. **Merge Request(MRs)** term is associated with GitLab. It is a way to check your code into a branch. When raising a merge request you can visualize and collabrate before it merge.
 
-    > Whenever we are working on a collabrative project. We cannot direct make changes to main because someone 
+1. **Merge Request(MRs)** term is associated with GitLab. It is a way to check your code into a branch. When raising a merge request you can visualize and collaborate before it merges.
+
+   > Whenever we are working on a collaborative project. Merge requests and pull requests are the way to get your code merged with proper discussion and review.
 
    Merge request contains:
+
    - A description of the request
    - Code changes and inline code reviews.
    - Information about CI/CD pipelines.
@@ -309,5 +332,18 @@ git push [remote] [branch]
 
 ### **Pull Request**
 
-### **Forking**
-Forking is a feature of github and gitlab
+Pull request is the same as **merge request**. It shows others about changes you have pushed to a branch in a repository. We can discuss and review the potential changes with collaborators and make changes if any before getting merged.
+
+We can create pull requests on **GitHub.com**, with **GitHub Desktop**, in **GitHub Codespaces**, on **GitHub Mobile**, and when using **GitHub CLI**.
+
+#### **Forking**
+
+Forking is creating a copy of the main repository that you manage. Forks let you make changes to a project without affecting the original repository. We can fetch updates and submit changes to the original repository.
+
+Forking has two major ways :
+
+1. You can use a pull request to make changes in the original repository.
+2. You can bring changes from the upstream repository to your local fork by synchronizing your fork with the upstream repository.
+
+Forking is available in both **Github** and **GitLab**
+.

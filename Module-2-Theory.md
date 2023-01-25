@@ -298,7 +298,24 @@ There are four types of inheritance in Java:
 
 ### Overriding/Overloading
 
+<table>
+<tr>
+<td align="center" width="400">
+Image
+<img src="https://cdn.programiz.com/sites/tutorial2program/files/java-hierarchical-inheritance.png" alt="Java Multilevel Inheritance Code" width="300"">
+</td>
+<td width="">
+<pre lang="java">
+class A {
+    int a;
+    void displayA() {
+        System.out.println("a = " + a);
+    }
+}
+</pre>
+</td>
 
+</table>
 
 
 

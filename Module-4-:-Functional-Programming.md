@@ -128,7 +128,7 @@ const newBike = Object.assign({}, bike, {
 
 ### Strict versus non-strict Evaluation
 
-Functional languages can be categorized by whether they use *strict (eager)* or *non-strict (lazy)* evaluation, concepts that refer to how function arguments are processed when an expression is being evaluated. The technical difference is in the [[denotational semantics](https://en.wikipedia.org/wiki/Denotational_semantics)](https://en.wikipedia.org/wiki/Denotational_semantics "Denotational semantics") of expressions containing failing or divergent computations. Under strict evaluation, the evaluation of any term containing a failing sub term fails. For example, the expression:
+Functional languages can be categorized by whether they use *strict (eager)* or *non-strict (lazy)* evaluation, concepts that refer to how function arguments are processed when an expression is being evaluated. The technical difference is in the denotational semantics of expressions containing failing or divergent computations. Under strict evaluation, the evaluation of any term containing a failing sub-term fails. For example, the expression:
 
 **Example**
 

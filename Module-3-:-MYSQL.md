@@ -18,7 +18,6 @@ MYSQL uses SQL (Structured Query Language) to manage and operate the database.
 
 SQL is used to do all kinds of operations on a database like create, insert, update, delete, and drop databases.
 
-
 ### MYSQL Data Types
 
 Data types are used to represent the nature of the data that can be stored in the database table. For example, in a particular column of a table,
@@ -65,7 +64,6 @@ String data types are used to store string values. The following are the most co
 
 - **BINARY** - This data type is used to store a fixed-length string. The maximum length of a BINARY value is 255 characters.
 
-
 - **VARBINARY** - This data type is used to store a variable-length string. The maximum length of a VARBINARY value is 65535 characters.
 
 - **TINYBLOB** - This data type is used to store a string with a maximum length of 255 characters.
@@ -100,15 +98,16 @@ Date and time data types are used to store date and time values. The following a
 
 - **YEAR** - This data type is used to store a year (year, month, and day). The supported range is '1901' to '2155' or '0000'.
 
-- **DECIMAL** - 
+- **DECIMAL** -
+
 ### SQL (Structured Query Language)
 
 Structured Query Language (SQL) is a popular programming language used for managing relational databases. Testing SQL code is essential to ensure that the code functions as expected and produces accurate results.
 
-
 **Types of SQL**
 
 1. **Data Definition Language (DDL)**
+
 - DDL changes the structure of the table like creating a table, deleting a table, altering a table, etc.
 - All the command of DDL are auto-committed that means it permanently save all the changes in the database.
 
@@ -118,28 +117,33 @@ Commands that come under DDL:
 - **ALTER**
 - **DROP**
 - **TRUNCATE**
+
 2. **Data Definition Language (DDL)**
+
 - DML commands are used to modify the database. It is responsible for all form of changes in the database.
 - The command of DML is not auto-committed that means it can't permanently save all the changes in the database. They can be rollback.
 
 Commands comes under DDL:
 
 - **INSERT**
+
 - **UPDATE**
+
 - **DELETE**
+
 3. **Data Control Language (DCL)**
-   
+
    DCL commands are used to grant and take back authority from any database user.
-   
+
    Here are some commands that come under DCL:
-   
+
    - **Grant**
-   
+
    - **Revoke**
 
 ### MYSQL Database
 
- A database is a **structured collection** of data that is organized and stored in a specific format that allows for efficient retrieval and management of the data.
+A database is a **structured collection** of data that is organized and stored in a specific format that allows for efficient retrieval and management of the data.
 
 A MySQL database consists of one or more tables, each of which contains a set of related data organized into rows and columns. Each column in a table represents a specific data element, and each row represents a specific record or instance of that data element.
 
@@ -219,21 +223,25 @@ ADD COLUMN phone_number VARCHAR(20) AFTER email;
 ALTER TABLE employees
 MODIFY COLUMN hire_date DATETIME;
 ```
+
 **Rename**
 
 ```sql
 ALTER TABLE employees
 RENAME TO employees_backup;
 ```
+
 **Drop**
 
 ```sql
 ALTER TABLE employees
 DROP COLUMN phone_number;
 ```
+
 Overall, ALTER TABLE is a powerful statement that allows developers to modify existing tables in MySQL using SQL queries.
 
 #### Show Tables
+
 MYSQL provides a SHOW TABLES command to list all the tables in a database. This command is particularly useful when you want to know what tables are available to you, or if you want to verify that a table you created actually exists.
 
 ```sql
@@ -241,26 +249,33 @@ SHOW TABLES;
 SHOW TABLES LIKE <pattern>;
 SHOW TABLES LIKE 'emp';
 ```
+
 #### Descibe Table
+
 Describe table command is used to get the structure of a table.
 
 ```sql
 DESCRIBE <tablename>;
 DESCRIBE emp;
 ```
+
 #### Drop Table
+
 The DROP TABLE statement is used to delete a table from a MySQL database. The syntax for using the DROP TABLE statement is as follows:
 
 ```sql
 DROP TABLE [IF EXISTS] <tablename>;
 DROP TABLE emp;
 ```
+
 The statement must be executed by a user with appropriate privileges to delete the table. Once the statement is executed, the table and all its contents are permanently deleted, and cannot be recovered.
 
 ### MYSQL Temporary Tables
+
 MYSQL provides a temporary table feature that allows you to create a temporary table that is only accessible to the current session. This is useful for storing intermediate results from a query, or for performing complex operations on a table without affecting the original table.
 
 #### Create Temporary Table
+
 To create a temporary table in MySQL, the CREATE TEMPORARY TABLE statement is used. This statement specifies the columns and data types for the table, as well as any constraints or indexes that should be applied.
 
 ```sql
@@ -272,13 +287,17 @@ CREATE TEMPORARY TABLE temp_table (
   PRIMARY KEY (id)
 );
 ```
+
 #### Drop Temporary Table
+
 To drop a temporary table in MySQL, the DROP TEMPORARY TABLE statement is used. This statement specifies the name of the table to be dropped.
 
 ```sql
 DROP TEMPORARY TABLE temp_table;
 ```
+
 #### MYSQL SHOW COLUMNS
+
 The SHOW COLUMNS command is used to list all the columns in a table. This command is particularly useful when you want to know what columns are available to you, or if you want to verify that a column you created actually exists.
 
 ```sql
@@ -286,219 +305,466 @@ SHOW COLUMNS FROM <tablename>;
 SHOW COLUMNS FROM emp;
 SELECT INFORMATION_SCHEMA.COLUMNS FROM emp;
 ```
+
+### Table Queries
+
+#### Insert Query
+
+The INSERT statement is used to insert a new record into a table. The syntax for using the INSERT statement is as follows:
+
+```sql
+INSERT INTO <tablename> (column1, column2, column3, ...)
+VALUES (value1, value2, value3, ...);
+```
+
+Example:
+
+```sql
+INSERT INTO emp (first_name, last_name, email)
+VALUES ('John', 'Doe', 'johndoe@gmail.com');
+```
+
+#### Update Query
+
+The UPDATE statement is used to modify the existing records in a table. The syntax for using the UPDATE statement is as follows:
+
+```sql
+UPDATE <tablename>
+SET column1 = value1, column2 = value2, ...
+WHERE condition;
+```
+
+Example:
+
+```sql
+UPDATE emp
+SET email = 'hello@gmail.com;'
+WHERE id = 1;
+```
+
+#### Delete Query
+
+The DELETE statement is used to delete records from a table. The syntax for using the DELETE statement is as follows:
+
+```sql
+DELETE FROM <tablename>
+WHERE condition;
+```
+
+Example:
+
+```sql
+DELETE FROM emp
+WHERE id = 1;
+```
+
+### Select Clauses
+
+#### Where Clause
+
+`WHERE` is used to filter records. The `WHERE` clause is used to extract only those records that fulfill a specified condition.
+
+```sql
+SELECT column1, column2, column3, ...
+FROM <tablename>
+WHERE condition;
+```
+
+Example:
+
+```sql
+SELECT first_name, last_name, email
+FROM emp
+WHERE id = 1;
+```
+
+#### Order By Clause
+
+`ORDER BY` is used to sort the result-set in ascending or descending order. The `ORDER BY` clause is used to sort the data in ascending or descending order based on one or more columns.
+
+```sql
+SELECT column1, column2, column3, ...
+FROM <tablename>
+ORDER BY column1, column2, column3, ... ASC|DESC;
+```
+
+Example:
+
+```sql
+SELECT first_name, last_name, email
+FROM emp
+ORDER BY first_name ASC;
+```
+
+#### Group By Clause
+
+`GROUP BY` is used to group the result-set by one or more columns. The `GROUP BY` clause is used in conjunction with the `SELECT` statement to arrange identical data into groups.
+
+```sql
+SELECT column1, column2, column3, ...
+FROM <tablename>
+GROUP BY column1, column2, column3, ...;
+```
+
+Example:
+
+```sql
+SELECT first_name, last_name, email
+FROM emp
+GROUP BY first_name;
+```
+
+#### Having Clause
+
+`HAVING` is used to filter groups. The `HAVING` clause was added to SQL because the `WHERE` keyword could not be used with aggregate functions.
+
+```sql
+SELECT column1, column2, column3, ...
+FROM <tablename>
+GROUP BY column1, column2, column3, ...
+HAVING condition;
+```
+
+Example:
+
+```sql
+SELECT first_name, last_name, email
+FROM emp
+GROUP BY first_name
+```
+
+#### Limit Clause
+
+`LIMIT` is used to specify the maximum number of records to be returned from a query. The `LIMIT` clause is used to specify the number of records to return.
+
+```sql
+SELECT column1, column2, column3, ...
+FROM <tablename>
+LIMIT number;
+```
+
+Example:
+
+```sql
+SELECT first_name, last_name, email
+FROM emp
+LIMIT 5;
+```
+
+#### Like Clause
+
+`LIKE` is used to search for a specific pattern in a column. The `LIKE` operator is used in a `WHERE` clause to search for a specific pattern in a column.
+
+```sql
+SELECT column1, column2, column3, ...
+FROM <tablename>
+WHERE column1 LIKE pattern;
+```
+
+Example:
+
+```sql
+SELECT first_name, last_name, email
+FROM emp
+WHERE first_name LIKE 'J%';
+```
+
+
+
+### MYSQL Aggregate Functions
+
+Aggregate functions are used to perform calculations on a set of values. The following table lists the aggregate functions available in MySQL.
+
+| Function | Description                |
+| -------- | -------------------------- |
+| AVG()    | Returns the average value  |
+| COUNT()  | Returns the number of rows |
+| MAX()    | Returns the largest value  |
+| MIN()    | Returns the smallest value |
+| SUM()    | Returns the sum            |
+
+```sql
+SELECT AVG(id) FROM emp;
+SELECT COUNT(id) FROM emp;
+SELECT MAX(id) FROM emp;
+SELECT MIN(id) FROM emp;
+SELECT SUM(id) FROM emp;
+```
+
 ### MYSQL Views
+
 MYSQL Views are virtual tables that are created from a query. They are used to simplify complex queries, and to provide a layer of abstraction between the database and the application.
 They are similar to stored procedures, but they are read-only and are not executed until they are explicitly referenced.
 Views are created using the `CREATE VIEW` statement, and dropped using the `DROP VIEW` statement.
 Example:
-  
-  ```sql
-  CREATE VIEW emp_view AS
-  SELECT id, first_name, last_name, email
-  FROM emp;
-  ```
+
+```sql
+CREATE VIEW emp_view AS
+SELECT id, first_name, last_name, email
+FROM emp;
+```
+
 ### MYSQL Indexes
+
 Indexes are used to improve the performance of queries in MySQL. They are created using the `CREATE INDEX` statement, and dropped using the `DROP INDEX` statement.
 Example:
-  
-  ```sql
-  CREATE INDEX idx_emp_email ON emp (email);
-  ```
+
+```sql
+CREATE INDEX idx_emp_email ON emp (email);
+```
+
 ### MYSQL Triggers
+
 Triggers are special stored procedures that are automatically executed when a specific event occurs in MySQL. They are used to enforce data integrity, and to automatically update data in related tables.
 Triggers are created using the `CREATE TRIGGER` statement, and dropped using the `DROP TRIGGER` statement.
 Example:
-  
-  ```sql
-  CREATE TRIGGER emp_email_insert
-  BEFORE INSERT ON emp
-  FOR EACH ROW
-  SET NEW.email = CONCAT(NEW.first_name, '.', NEW.last_name, '@example.com');
-  ```
-### MYSQL Stored Procedures
-Stored procedures are special functions that are stored in the database and can be executed using SQL queries. They are used to encapsulate complex logic, and to improve the performance of queries.
-Stored procedures are created using the `CREATE PROCEDURE` statement, and dropped using the `DROP PROCEDURE` statement.
-Example:
-  
-  ```sql
-  CREATE PROCEDURE get_emp_by_id (IN id INT)
-  BEGIN
-    SELECT id, first_name, last_name, email
-    FROM emp
-    WHERE id = id;
-  END;
-  ```
 
-### MYSQL Functions
-Functions are special subroutines that are stored in the database and can be executed using SQL queries. They are used to encapsulate complex logic, and to improve the performance of queries.
-Functions are created using the `CREATE FUNCTION` statement, and dropped using the `DROP FUNCTION` statement.
-Example:
-  
-  ```sql
-  CREATE FUNCTION get_emp_by_id (id INT)
-  RETURNS VARCHAR(100)
-  BEGIN
-    DECLARE result VARCHAR(100);
-    SELECT CONCAT(first_name, ' ', last_name) INTO result
-    FROM emp
-    WHERE id = id;
-    RETURN result;
-  END;
-  ```
-### MYSQL Events
-Events are special scheduled tasks that are executed automatically at a specific time or interval in MySQL. They are used to automate common tasks, and to perform maintenance operations.
-Events are created using the `CREATE EVENT` statement, and dropped using the `DROP EVENT` statement.
-Example:
-  
-  ```sql
-  CREATE EVENT emp_email_update
-  ON SCHEDULE EVERY 1 DAY
-  DO
-  UPDATE emp
-  SET email = CONCAT(first_name, '.', last_name, '@example.com');
-  ```
-  
+```sql
+CREATE TRIGGER emp_email_insert
+BEFORE INSERT ON emp
+FOR EACH ROW
+SET NEW.email = CONCAT(NEW.first_name, '.', NEW.last_name, '@example.com');
+```
+
 ### MYSQL Transactions
+
 Transactions are used to ensure that a set of SQL queries are executed as a single unit. If any of the queries fail, all of the queries are rolled back, and the database is left in the same state as before the transaction was started.
 Transactions are started using the `START TRANSACTION` statement, and committed using the `COMMIT` statement. They can also be rolled back using the `ROLLBACK` statement.
 Example:
-  
-  ```sql
-  START TRANSACTION;
-  UPDATE emp SET first_name = 'John' WHERE id = 1;
-  UPDATE emp SET first_name = 'Jane' WHERE id = 2;
-  COMMIT;
-  ```
+
+```sql
+START TRANSACTION;
+UPDATE emp SET first_name = 'John' WHERE id = 1;
+UPDATE emp SET first_name = 'Jane' WHERE id = 2;
+COMMIT;
+```
+
 ### MYSQL Constraints
+
 Constraints are used to specify rules for the data in a table. They are used to ensure the accuracy and consistency of the data in the database.
 Constraints are created using the `ALTER TABLE` statement.
 Example:
-  
-  ```sql
-  ALTER TABLE emp
-  ADD CONSTRAINT emp_email_unique UNIQUE (email);
-  ```
+
+```sql
+ALTER TABLE emp
+ADD CONSTRAINT emp_email_unique UNIQUE (email);
+```
+
 ### MYSQL Joins
+
 Joins are used to combine rows from two or more tables, based on a related column between them.
-There are four types of joins in MySQL: inner join, left join, right join, and full join.
+
+Types of Joins:
+
+- Inner Join
+- Left Join
+- Right Join
+- Full Join
+- Cross Join
+
+**Inner Join**
+
+An inner join returns rows that have matching values in both tables.
+
+```sql
+SELECT column1, column2, ...
+FROM table1
+INNER JOIN table2
+ON table1.column_name = table2.column_name;
+```
+
 Example:
-  
-  ```sql
-  SELECT e.id, e.first_name, e.last_name, e.email, d.name
-  FROM emp e
-  INNER JOIN dept d ON e.dept_id = d.id;
-  ```
+
+```sql
+SELECT emp.id, emp.first_name, emp.last_name, emp.email, dept.name
+FROM emp
+INNER JOIN dept ON emp.dept_id = dept.id;
+```
+
+**Left Join**
+
+A left join returns all rows from the left table, even if there are no matches in the right table.
+
+```sql
+SELECT column1, column2, ...
+FROM table1
+LEFT JOIN table2
+ON table1.column_name = table2.column_name;
+```
+
+Example:
+
+```sql
+SELECT emp.id, emp.first_name, emp.last_name, emp.email, dept.name
+FROM emp
+LEFT JOIN dept ON emp.dept_id = dept.id;
+```
+
+**Right Join**
+
+A right join returns all rows from the right table, even if there are no matches in the left table.
+
+```sql
+SELECT column1, column2, ...
+FROM table1
+RIGHT JOIN table2
+ON table1.column_name = table2.column_name;
+```
+
+Example:
+
+```sql
+SELECT emp.id, emp.first_name, emp.last_name, emp.email, dept.name
+FROM emp
+RIGHT JOIN dept ON emp.dept_id = dept.id;
+```
+
+**Full Join**
+
+A full join returns all rows when there is a match in either left or right table.
+
+```sql
+SELECT column1, column2, ...
+FROM table1
+FULL JOIN table2
+ON table1.column_name = table2.column_name;
+```
+
+Example:
+
+```sql
+SELECT emp.id, emp.first_name, emp.last_name, emp.email, dept.name  FROM emp
+FULL JOIN dept ON emp.dept_id = dept.id;
+```
+
+**Cross Join**
+
+A cross join returns the Cartesian product of the sets of records from the two or more joined tables.
+
+```sql
+SELECT column1, column2, ...
+FROM table1
+CROSS JOIN table2;
+```
+
+Example:
+
+```sql
+SELECT emp.id, emp.first_name, emp.last_name, emp.email, dept.name
+FROM emp
+CROSS JOIN dept;
+```
+
 ### MYSQL Subqueries
+
 Subqueries are used to return data from a query that is nested inside another query. They are used to return data from multiple tables, or to return data from a query that is more complex than a single SELECT statement.
 Example:
-  
-  ```sql
-  SELECT id, first_name, last_name, email
-  FROM emp
-  WHERE dept_id IN (
-    SELECT id
-    FROM dept
-    WHERE name = 'Sales'
-  );
-  ```
+
+```sql
+SELECT id, first_name, last_name, email
+FROM emp
+WHERE dept_id IN (
+  SELECT id
+  FROM dept
+  WHERE name = 'Sales'
+);
+```
+
 ### MYSQL Unions
+
 Unions are used to combine the results of two or more SELECT statements into a single result set. The result set consists of the columns from all the SELECT statements, and the rows from all the SELECT statements.
 Example:
-  
-  ```sql
-  SELECT id, first_name, last_name, email
-  FROM emp
-  WHERE dept_id = 1
-  UNION
-  SELECT id, first_name, last_name, email
-  FROM emp
-  WHERE dept_id = 2;
-  ```
-### MYSQL Group By
-The GROUP BY clause is used to group rows that have the same values into summary rows, like "find the number of customers in each country".
-Example:
-  
-  ```sql
-  SELECT dept_id, COUNT(*)
-  FROM emp
-  GROUP BY dept_id;
-  ```
-### MYSQL Having
-The HAVING clause is used to filter groups of rows that have been aggregated by a GROUP BY clause.
-Example:
-  
-  ```sql
-  SELECT dept_id, COUNT(*)
-  FROM emp
-  GROUP BY dept_id
-  HAVING COUNT(*) > 1;
-  ``` 
-### MYSQL Insert
-The INSERT statement is used to insert new rows into a table.
-Example:
-  
-  ```sql
-  INSERT INTO emp (first_name, last_name, email, dept_id)
-  VALUES ('John', 'Doe', 'john@gmail.com', 1);
-  ```
-### MYSQL Update
-The UPDATE statement is used to modify the existing rows in a table.
-Example:
-  
-  ```sql
-  UPDATE emp
-  SET first_name = 'John', last_name = 'Doe'
-  WHERE id = 1;
-  ```
-### MYSQL Delete
-The DELETE statement is used to delete existing rows in a table.
-Example:
-  
-  ```sql
-  DELETE FROM emp
-  WHERE id = 1;
-  ```
 
-### MYSQL Select
-The SELECT statement is used to select data from a database.
+```sql
+SELECT id, first_name, last_name, email
+FROM emp
+WHERE dept_id = 1
+UNION
+SELECT id, first_name, last_name, email
+FROM emp
+WHERE dept_id = 2;
+```
+
+### Keys in MySQL
+
+Keys are used to uniquely identify each row in a table. They are used to enforce data integrity, and to improve the performance of queries.
+Keys are created using the `ALTER TABLE` statement.
 Example:
-  
-  ```sql
-  SELECT id, first_name, last_name, email
-  FROM emp;
-  ```
-### MYSQL Where
-The WHERE clause is used to filter records.
-Example:
-  
-  ```sql
-  SELECT id, first_name, last_name, email
-  FROM emp
-  WHERE dept_id = 1;
-  ```
-### MYSQL Order By
-The ORDER BY clause is used to sort the result-set in ascending or descending order.
-Example:
-  
-  ```sql
-  SELECT id, first_name, last_name, email
-  FROM emp
-  ORDER BY first_name ASC, last_name DESC;
-  ```
-### MYSQL Limit
-The LIMIT clause is used to specify the maximum number of rows the result-set will have.
-Example:
-  
-  ```sql
-  SELECT id, first_name, last_name, email
-  FROM emp
-  LIMIT 5;
-  ```
-### MYSQL Like
-The LIKE operator is used in a WHERE clause to search for a specified pattern in a column.
-There are two wildcards often used in conjunction with the LIKE operator:
 
+```sql
+ALTER TABLE emp
+ADD PRIMARY KEY (id);
+```
 
+#### Primary Key
 
+A primary key is a column or a combination of columns that uniquely identifies each row in a table. It cannot contain NULL values, and each table can have only one primary key.
 
+```sql
+ALTER TABLE emp
+ADD PRIMARY KEY (id);
+```
 
+#### Foreign Key
+
+A foreign key is a column or a combination of columns that uniquely identifies a row in another table. It can contain NULL values, and it can be used to create relationships between tables.
+
+```sql
+ALTER TABLE emp
+ADD FOREIGN KEY (dept_id) REFERENCES dept(id);
+```
+
+#### Unique Key
+
+A unique key is a column or a combination of columns that uniquely identifies each row in a table. It can contain NULL values, and it can be used to enforce uniqueness for a column or a combination of columns.
+
+```sql
+
+ALTER TABLE emp
+ADD UNIQUE (email);
+```
+
+#### Composite Key
+
+A composite key is a combination of two or more columns that can be used to uniquely identify each row in a table. It can contain NULL values, and it can be used to create primary keys and unique keys.
+
+```sql
+ALTER TABLE emp
+ADD PRIMARY KEY (id, dept_id);
+```
+
+#### Alternate Key
+
+An alternate key is a column or a combination of columns that can be used to uniquely identify each row in a table. It can contain NULL values, and it can be used to create primary keys and unique keys.
+
+#### Candidate Key
+
+A candidate key is a column or a combination of columns that can be used to uniquely identify each row in a table. It can contain NULL values, and it can be used to create primary keys and unique keys.
+
+#### Artificial Key
+
+An artificial key is a column or a combination of columns that can be used to uniquely identify each row in a table. It can contain NULL values, and it can be used to create primary keys and unique keys.
+
+### Normalization in MySQL
+
+Normalization is a process of organizing data in a database to minimize redundancy and dependency. It is used to reduce data anomalies, and to improve the performance of queries.
+
+#### First Normal Form (1NF)
+
+- In the first normal form, the data is stored in a table with each column containing atomic values.
+- There should be no repeating groups of columns.
+
+#### Second Normal Form (2NF)
+
+- In the second normal form, the data is stored in a table with each column containing atomic values. There should be no repeating groups of columns.
+- The table should be in the first normal form.
+
+#### Third Normal Form (3NF)
+
+- In the third normal form, the data is stored in a table with each column containing atomic values. There should be no repeating groups of columns.
+- The table should be in the second normal form.
+
+#### Boyce-Codd Normal Form (BCNF)
+
+- A table is in BCNF if it is in 3NF and for every functional dependency A -> B, A is a super key.
+- This eliminates certain types of data anomalies that can occur in 3NF tables where a non-key attribute determines another non-key attribute.

@@ -36,7 +36,7 @@ Numberic data types are used to store numeric values. The following are the most
 
 - **DOUBLE** - This data type is used to store floating point values. The maximum value that can be stored in a DOUBLE data type is 1.7976931348623157E+308. The minimum value that can be stored in a DOUBLE data type is -1.7976931348623157E+308.
 
-- **DECIMAL** - This data type is used to store floating point values. The maximum value that can be stored in a DECIMAL data type is 99999999999999999999999999999.999999. The minimum value that can be stored in a DECIMAL data type is -99999999999999999999999999999.999999.
+- **DECIMAL** - An unpacked floating-point number that cannot be unsigned. In unpacked decimals, each decimal corresponds to one byte. Defining the display length and the number of decimals is required. Numeric is a synonym for decimal.
 
 - **BIT** - This data type is used to store binary values. The maximum value that can be stored in a BIT data type is 1. The minimum value that can be stored in a BIT data type is 0.
 

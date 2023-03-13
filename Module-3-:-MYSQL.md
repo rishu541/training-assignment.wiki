@@ -561,6 +561,7 @@ Types of Joins:
 - Right Join
 - Full Join
 - Cross Join
+![Joins](https://cdn.educba.com/academy/wp-content/uploads/2019/11/joins-in-mysql-1.png.webp)
 
 **Inner Join**
 

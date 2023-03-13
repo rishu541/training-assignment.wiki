@@ -48,13 +48,7 @@ Numberic data types are used to store numeric values. The following are the most
 
 - **BIGINT** - This data type is used to store integer values. The integer values can be positive or negative. The maximum value that can be stored in a BIGINT data type is 9223372036854775807. The minimum value that can be stored in a BIGINT data type is -9223372036854775808.
 
-- **REAL** - This data type is used to store floating point values. The maximum value that can be stored in a REAL data type is 3.402823466E+38. The minimum value that can be stored in a REAL data type is -3.402823466E+38.
-
-- **NUMERIC** - This data type is used to store floating point values. The maximum value that can be stored in a NUMERIC data type is 99999999999999999999999999999.999999. The minimum value that can be stored in a NUMERIC data type is -99999999999999999999999999999.999999.
-
 - **BOOLEAN** - This data type is used to store boolean values. The maximum value that can be stored in a BOOLEAN data type is 1. The minimum value that can be stored in a BOOLEAN data type is 0.
-
-- **SERIAL** - This data type is used to store integer values. The integer values can be positive or negative. The maximum value that can be stored in a SERIAL data type is 2147483647. The minimum value that can be stored in a SERIAL data type is -2147483648.
 
 String data types are used to store string values. The following are the most commonly used string data types in MYSQL:
 

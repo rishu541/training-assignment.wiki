@@ -14,15 +14,97 @@ MYSQL provides various features that make it an ideal choice for managing data. 
 - High Availability: MYSQL ensures high availability by providing features like replication and clustering.
 - Customizability: MYSQL is highly customizable, allowing users to tailor the database to their specific needs.
 
-Overall, MYSQL is a reliable and efficient database management system that can be used for various purposes. If you are looking for a database management system, MYSQL is definitely worth considering.
-
 MYSQL uses SQL (Structured Query Language) to manage and operate the database.
 
 SQL is used to do all kinds of operations on a database like create, insert, update, delete, and drop databases.
 
+
+### MYSQL Data Types
+
+Data types are used to represent the nature of the data that can be stored in the database table. For example, in a particular column of a table,
+
+Datatypes are mainly clasfiied into tree categories for every database
+
+- **Numeric**
+- **String**
+- **Date and Time**
+
+Numberic data types are used to store numeric values. The following are the most commonly used numeric data types in MYSQL:
+
+- **INT** - This data type is used to store integer values. The integer values can be positive or negative. The maximum value that can be stored in an INT data type is 2147483647. The minimum value that can be stored in an INT data type is -2147483648.
+
+- **FLOAT** - This data type is used to store floating point values. The maximum value that can be stored in a FLOAT data type is 3.402823466E+38. The minimum value that can be stored in a FLOAT data type is -3.402823466E+38.
+
+- **DOUBLE** - This data type is used to store floating point values. The maximum value that can be stored in a DOUBLE data type is 1.7976931348623157E+308. The minimum value that can be stored in a DOUBLE data type is -1.7976931348623157E+308.
+
+- **DECIMAL** - This data type is used to store floating point values. The maximum value that can be stored in a DECIMAL data type is 99999999999999999999999999999.999999. The minimum value that can be stored in a DECIMAL data type is -99999999999999999999999999999.999999.
+
+- **BIT** - This data type is used to store binary values. The maximum value that can be stored in a BIT data type is 1. The minimum value that can be stored in a BIT data type is 0.
+
+- **TINYINT** - This data type is used to store integer values. The integer values can be positive or negative. The maximum value that can be stored in a TINYINT data type is 127. The minimum value that can be stored in a TINYINT data type is -128.
+
+- **SMALLINT** - This data type is used to store integer values. The integer values can be positive or negative. The maximum value that can be stored in a SMALLINT data type is 32767. The minimum value that can be stored in a SMALLINT data type is -32768.
+
+- **MEDIUMINT** - This data type is used to store integer values. The integer values can be positive or negative. The maximum value that can be stored in a MEDIUMINT data type is 8388607. The minimum value that can be stored in a MEDIUMINT data type is -8388608.
+
+- **BIGINT** - This data type is used to store integer values. The integer values can be positive or negative. The maximum value that can be stored in a BIGINT data type is 9223372036854775807. The minimum value that can be stored in a BIGINT data type is -9223372036854775808.
+
+- **REAL** - This data type is used to store floating point values. The maximum value that can be stored in a REAL data type is 3.402823466E+38. The minimum value that can be stored in a REAL data type is -3.402823466E+38.
+
+- **NUMERIC** - This data type is used to store floating point values. The maximum value that can be stored in a NUMERIC data type is 99999999999999999999999999999.999999. The minimum value that can be stored in a NUMERIC data type is -99999999999999999999999999999.999999.
+
+- **BOOLEAN** - This data type is used to store boolean values. The maximum value that can be stored in a BOOLEAN data type is 1. The minimum value that can be stored in a BOOLEAN data type is 0.
+
+- **SERIAL** - This data type is used to store integer values. The integer values can be positive or negative. The maximum value that can be stored in a SERIAL data type is 2147483647. The minimum value that can be stored in a SERIAL data type is -2147483648.
+
+String data types are used to store string values. The following are the most commonly used string data types in MYSQL:
+
+- **CHAR** - This data type is used to store a fixed-length string (can contain letters, numbers, and special characters). The maximum length of a CHAR value is 255 characters.
+
+- **VARCHAR** - This data type is used to store a variable-length string (can contain letters, numbers, and special characters). The maximum length of a VARCHAR value is 65535 characters.
+
+- **BINARY** - This data type is used to store a fixed-length string. The maximum length of a BINARY value is 255 characters.
+
+
+- **VARBINARY** - This data type is used to store a variable-length string. The maximum length of a VARBINARY value is 65535 characters.
+
+- **TINYBLOB** - This data type is used to store a string with a maximum length of 255 characters.
+
+- **TINYTEXT** - This data type is used to store a string with a maximum length of 255 characters.
+
+- **BLOB** - This data type is used to store a string with a maximum length of 65535 characters.
+
+- **TEXT** - This data type is used to store a string with a maximum length of 65535 characters.
+
+- **MEDIUMBLOB** - This data type is used to store a string with a maximum length of 16777215 characters.
+
+- **MEDIUMTEXT** - This data type is used to store a string with a maximum length of 16777215 characters.
+
+- **LONGBLOB** - This data type is used to store a string with a maximum length of 4294967295 characters.
+
+- **LONGTEXT** - This data type is used to store a string with a maximum length of 4294967295 characters.
+
+- **ENUM** - This data type is used to store a list of permitted values. An ENUM can have a maximum of 65535 distinct values.
+
+- **SET** - This data type is used to store a set of permitted values. A SET can have a maximum of 64 distinct members.
+
+Date and time data types are used to store date and time values. The following are the most commonly used date and time data types in MYSQL:
+
+- **DATE** - This data type is used to store a date (year, month, and day). The supported range is '1000-01-01' to '9999-12-31'.
+
+- **DATETIME** - This data type is used to store a date and time combination (year, month, day, hour, minute, and second). The supported range is '1000-01-01 00:00:00' to '9999-12-31 23:59:59'.
+
+- **TIMESTAMP** - This data type is used to store the number of seconds between the timestamp '1970-01-01 00:00:00' UTC and the time specified in the value. The supported range is '1970-01-01 00:00:01' UTC to '2038-01-19 03:14:07' UTC.
+
+- **TIME** - This data type is used to store a time (hour, minute, and second). The supported range is '-838:59:59' to '838:59:59'.
+
+- **YEAR** - This data type is used to store a year (year, month, and day). The supported range is '1901' to '2155' or '0000'.
+
+- **DECIMAL** - 
 ### SQL (Structured Query Language)
 
 Structured Query Language (SQL) is a popular programming language used for managing relational databases. Testing SQL code is essential to ensure that the code functions as expected and produces accurate results.
+
 
 **Types of SQL**
 

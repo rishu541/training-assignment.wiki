@@ -112,12 +112,12 @@ Commands that come under DDL:
 - **DROP**
 - **TRUNCATE**
 
-2. **Data Definition Language (DDL)**
+2. **Data Manipulation Language (DML)**
 
 - DML commands are used to modify the database. It is responsible for all form of changes in the database.
-- The command of DML is not auto-committed that means it can't permanently save all the changes in the database. They can be rollback.
+- The command of DML is not auto-committed which means it can't permanently save all the changes in the database. They can be rollback.
 
-Commands comes under DDL:
+Commands come under DDL:
 
 - **INSERT**
 

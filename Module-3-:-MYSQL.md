@@ -621,7 +621,12 @@ A full join returns all rows when there is a match in either left or right table
 ```sql
 SELECT column1, column2, ...
 FROM table1
-FULL JOIN table2
+LEFT JOIN table2
+ON table1.column_name = table2.column_name
+UNION 
+SELECT column1, column2, ...
+FROM table1
+RIGHT JOIN table2
 ON table1.column_name = table2.column_name;
 ```
 
@@ -629,7 +634,10 @@ Example:
 
 ```sql
 SELECT emp.id, emp.first_name, emp.last_name, emp.email, dept.name  FROM emp
-FULL JOIN dept ON emp.dept_id = dept.id;
+LEFT JOIN dept ON emp.dept_id = dept.id
+UNION
+SELECT emp.id, emp.first_name, emp.last_name, emp.email, dept.name  FROM emp
+RIGHT JOIN dept ON emp.dept_id = dept.id;
 ```
 
 **Cross Join**

@@ -117,7 +117,7 @@ Commands that come under DDL:
 - DML commands are used to modify the database. It is responsible for all form of changes in the database.
 - The command of DML is not auto-committed which means it can't permanently save all the changes in the database. They can be rollback.
 
-Commands come under DDL:
+Commands come under DML:
 
 - **INSERT**
 

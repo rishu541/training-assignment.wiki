@@ -378,26 +378,33 @@ All the JSON content before `:` will be LHS and after `:` will be RHS.
 
 One wildcard can have different functions depending on its use **(LHS e RHS)**, in addition, we can combine different wildcards in the same transformation.
 
+
 ### Wildcards in JOLT
 
 ### **\***
 
 The \* wildcard is used to match any key in the JSON data.
 
-**Example of \* :**
+In a json object which consists n numbers of key-value pairs, the **\*** wildcard will match all the keys.
 
-input.json
+### **\$**
 
-```json
-{
-  "user": {
-    "name": "Rishabh",
-    "email": ""
-    }
-}
-```
+References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 
+### **\#**
 
+If used in LHS, it has the function of entering values ​​manually in the output JSON.
 
+In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
 
-### Functions in JOLT
+### **\@**
+
+References the value of a field or object contained in the input JSON, but has different effects depending on its usage.
+
+It is used in both LHS and RHS.
+
+### **\$**
+
+References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+
+It is only used in the LHS.

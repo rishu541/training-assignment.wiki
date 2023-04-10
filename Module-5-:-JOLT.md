@@ -178,47 +178,6 @@ output.json
 }
 ```
 
-### **modify-default-beta**
-
-The modify-default-beta operation is used to set a default value for a key if the key is not present in the JSON data. It is similar to the default operation, but it allows you to specify a default value using a function.
-
-**Example of modify-default-beta :**
-
-input.json
-
-```json
-{
-  "user": {
-    "name": "Rishabh"
-  }
-}
-```
-
-spec.json
-
-```json
-[
-  {
-    "operation": "modify-default-beta",
-    "spec": {
-      "user": {
-        "email": "=concat('rishu', '@gmail.com')"
-      }
-    }
-  }
-]
-```
-
-output.json
-
-```json
-{
-  "user": {
-    "name": "Rishabh",
-    "email": "rishu@gmail.com"
-  }
-}
-```
 
 ### **cardinality**
 
@@ -268,6 +227,48 @@ output.json
 }
 ```
 
+### **modify-default-beta**
+
+The modify-default-beta operation is used to set a default value for a key if the key is not present in the JSON data. It is similar to the default operation, but it allows you to specify a default value using a function.
+
+**Example of modify-default-beta :**
+
+input.json
+
+```json
+{
+  "user": {
+    "name": "Rishabh"
+  }
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "modify-default-beta",
+    "spec": {
+      "user": {
+        "email": "=concat('rishu', '@gmail.com')"
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "user": {
+    "name": "Rishabh",
+    "email": "rishu@gmail.com"
+  }
+}
+```
+
 ### **modify-overwrite-beta**
 
 The modify-overwrite-beta operation is used to modify the value of a key in the JSON data. It is similar to the shift operation, but it allows you to specify a function that will be used to modify the value of the key.
@@ -281,7 +282,7 @@ input.json
   "user": {
     "name": "Rishabh",
     "email": ""
-    }
+  }
 }
 ```
 
@@ -310,6 +311,12 @@ output.json
   }
 }
 ```
+
+|                  | modify-default-beta | modify-overwrite-beta          |
+| ---------------- | ------------------- | ------------------------------ |
+| Field Exists     | ❌(no change)      | Field value changed to new one |
+| Field Not Exists | New field created   | New field created              |
+
 
 ### **sort**
 
@@ -361,6 +368,7 @@ output.json
   ]
 }
 ```
+
 
 ### LHS AND RHS operations
 

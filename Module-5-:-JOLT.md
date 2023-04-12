@@ -387,32 +387,460 @@ All the JSON content before `:` will be LHS and after `:` will be RHS.
 One wildcard can have different functions depending on its use **(LHS e RHS)**, in addition, we can combine different wildcards in the same transformation.
 
 
-### Wildcards in JOLT
+## Wildcards in JOLT
 
-### **\***
+## **1. \***
 
-The \* wildcard is used to match any key in the JSON data.
+The **\*** wildcard is used to match any key in the JSON data.
 
-In a json object which consists n numbers of key-value pairs, the **\*** wildcard will match all the keys.
+In a json object which consists n numbers of key-value pairs, the **\*** wildcard will match all the keys. It works something like looping through all the keys.
 
-### **\$**
+**Usage:** LHS
 
-References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+**Operations:** shift, remove, cardinality, modify-default-beta and modify-overwrite-beta
 
-### **\#**
+**Example of \*** :
+
+input.json
+
+```json
+{
+  "user": {
+    "name": "Rishabh",
+    "phone": "1234567890",
+    "email": "rishu@gmail.com",
+    "birthDate": "10/31/1990",
+    "address": "Customer Example Street"
+  }
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "user": {
+        "*": "user.&",
+        "name": "user.Firstname"
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "user": {
+    "Firstname": "Rishabh",
+    "phone": "1234567890",
+    "email": "rishu@gmail.com",
+    "birthDate": "10/31/1990",
+    "address": "Customer Example Street"
+  }
+}
+```
+
+## **2. &**
+
+It uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
+
+**Usage:** RHS
+
+**Operation:** shift
+
+**Example Of &**
+
+```json
+{
+{
+  "name": "Rishabh Malviya",
+  "email": "rishu@gmail.com",
+  "desh": "china"
+}
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "name":"customer.&",
+      "emai":"customer.&"
+       "desh":"customer.country"
+    }
+  }
+]
+
+```
+
+output.json
+
+```json
+{
+  "customer": {
+    "name": "Rishabh Malviya",
+    "email": "rishu@email.com"
+    "country" : "china"
+  }
+}
+```
+
+## **3. \#**
 
 If used in LHS, it has the function of entering values ​​manually in the output JSON.
 
 In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
 
-### **\@**
+**Usage**: LHS and RHS
+
+**Operations**: shift
+
+input.json
+
+```json
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "value": 10
+    },
+    {
+      "code": "PROD-B",
+      "value": 20
+    }
+  ]
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "products": {
+        "*": {
+          "code": "products[#2].code",
+          "value": "products[#2].value"
+        }
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "value": 10
+    },
+    {
+      "code": "PROD-B",
+      "value": 20
+    }
+  ]
+}
+```
+
+## **4. @**
 
 References the value of a field or object contained in the input JSON, but has different effects depending on its usage.
 
-It is used in both LHS and RHS.
+**Usage:** LHS and RHS
 
-### **\$**
+**Operations:** shift (LHS and RHS), modify-overwrite-beta (RHS) e modify-overwrite-beta (RHS).
+
+input.json
+
+```json
+{
+  "key": "node",
+  "value": "2001"
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "value": "product.@(1,key)"
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "product": {
+    "code": "123-ABC"
+  }
+}
+```
+
+## **5. \$**
 
 References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 
-It is only used in the LHS.
+**Usage: **LHS
+
+**Operations:** shift
+
+input.json
+
+```json
+{
+  "user": {
+    "name": "Rishu",
+    "height": 173,
+    "weight": 68,
+    "gender": "M"
+  }
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": {
+          "$": "user[]"
+        }
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "user": ["name", "height", "weight", "gender"]
+}
+```
+
+## **6. \|**
+
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+
+Usage: LHS
+
+Operations: shift
+
+input.json
+
+```json
+{
+  "user": [
+    {
+      "name": "Rishabh",
+      "email": "rishu@gmail.com"
+    },
+    {
+      "fullName": "Aditya",
+      "email": "adi@gmail.com"
+    }
+  ]
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "user": {
+        "*": {
+          "name|fullName": "user.name",
+          "email": "user.email"
+        }
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "user": [
+    {
+      "name": ["Rishabh", "Aditya"],
+      "email": ["rishu@gmail.com", "Aditya"]
+    }
+  ]
+}
+```
+
+## Functions in JOLT
+
+## Functions in JOLT
+
+JOLT has a set of functions that can be used to manipulate the data in the input JSON. These functions are used in the RHS of the transformation.
+
+`modify-overwrite-beta` and `modify-default-beta` allow us to apply functions to our JSON.
+
+> We cannot combine two functions in the same operation like `=toLower(toUpper(@(1,product)))`
+
+### Types of Functions
+
+1. **String**
+
+   toLower, toUpper, concat, join, split, substring, trim, leftPad,rightPad, size,
+
+   **String Function Example**
+   input.json
+
+   ```json
+   {
+     "product": {
+       "product": "Product A",
+       "company": "company a",
+       "value": "100",
+       "measureWithSpaces": "10 meters"
+     }
+   }
+   ```
+
+   spec.json
+
+   ```json
+   [
+     {
+       "operation": "modify-overwrite-beta",
+       "spec": {
+         "product": {
+           "product": "=toLower(@(1,product))",
+           "company": "=toUpper(@(1,company))",
+           "product_company": "=concat(@(1,product),'_',@(1,company))",
+           "joinProductCompany": "=join(' - ',@(1,product),@(1,company))",
+           "splitProductCompany": "=split('[-]',@(1,joinProductCompany))",
+           "substringProduct": "=substring(@(1,product),0,4)",
+           "value": "=leftPad(@(1,value),6,'A')",
+           "measure": "=trim(@(1,measureWithSpaces))",
+           "length": "=size(@(1,measure))"
+         }
+       }
+     }
+   ]
+   ```
+
+   output.json
+
+   ```json
+   {
+     "product": {
+       "product": "product a",
+       "company": "COMPANY A",
+       "value": "AAA100",
+       "measureWithSpaces": "10 meters",
+       "product_company": "product a_COMPANY A",
+       "joinProductCompany": "product a - COMPANY A",
+       "splitProductCompany": ["product a ", " COMPANY A"],
+       "substringProduct": "prod",
+       "measure": "10 meters",
+       "length": 9
+     }
+   }
+   ```
+
+2. **Numeric**
+
+   min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide e divideAndRound
+
+   **Numeric Function Example**
+   input.json
+
+   ```json
+   {
+     "product": {
+       "value": 100,
+       "measure": 10
+     }
+   }
+   ```
+
+   spec.json
+
+   ```json
+   [
+     {
+       "operation": "modify-overwrite-beta",
+       "spec": {
+         "product": {
+           "min": "=min(@(1,value),@(1,measure))",
+           "max": "=max(@(1,value),@(1,measure))",
+           "abs": "=abs(@(1,value))",
+           "avg": "=avg(@(1,value),@(1,measure))",
+           "intSum": "=intSum(@(1,value),@(1,measure))",
+           "doubleSum": "=doubleSum(@(1,value),@(1,measure))",
+           "longSum": "=longSum(@(1,value),@(1,measure))",
+           "intSubtract": "=intSubtract(@(1,value),@(1,measure))",
+           "doubleSubtract": "=doubleSubtract(@(1,value),@(1,measure))",
+           "longSubtract": "=longSubtract(@(1,value),@(1,measure))",
+           "divide": "=divide(@(1,value),@(1,measure))",
+           "divideAndRound": "=divideAndRound(@(1,value),@(1,measure))",
+           "multiply": "=divide(1,@(1,value),@(1,measure))"
+         }
+       }
+     }
+   ]
+   ```
+
+   output.json
+
+   ```json
+   {
+     "product": {
+       "value": 100,
+       "measure": 10,
+       "min": 10,
+       "max": 100,
+       "abs": 100,
+       "avg": 55,
+       "intSum": 110,
+       "doubleSum": 110,
+       "longSum": 110,
+       "intSubtract": 90,
+       "doubleSubtract": 90,
+       "longSubtract": 90,
+       "divide": 10,
+       "divideAndRound": 10
+     }
+   }
+   ```
+
+3. **Type**
+
+   toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squashNulls, size
+
+4. **List/Array**
+
+   firstElement, lastElement, elementAt, toList, sort
+
+

@@ -835,12 +835,124 @@ JOLT has a set of functions that can be used to manipulate the data in the input
    }
    ```
 
+
 3. **Type**
 
    toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squashNulls, size
 
+   **Type Function Example**
+   input.json
+
+   ```json
+   {
+     "product": {
+       "value": 10.5,
+       "stringBoolean": "true",
+       "objectWithNull": {
+         "fielWithValue": "ABC",
+         "nullField": null
+       }
+     }
+   }
+   ```
+
+   spec.json
+
+   ```json
+   [
+     {
+       "operation": "modify-overwrite-beta",
+       "spec": {
+         "product": {
+           "toInteger": "=toInteger(@(1,value))",
+           "toDouble": "=toDouble(@(1,value))",
+           "toLong": "=toLong(@(1,value))",
+           "toBoolean": "=toBoolean(@(1,stringBoolean))",
+           "toString": "=toString(@(1,value))",
+           "recursivelySquashNulls": "=recursivelySquashNulls(@(1,objectWithNull))",
+           "squashNulls": "=squashNulls(@(1,objectWithNull))",
+           "size": "=size(@(1,objectWithNull))"
+         }
+       }
+     }
+   ]
+   ```
+
+   output.json
+
+   ```json
+   {
+     "product": {
+       "value": 10.5,
+       "stringBoolean": "true",
+       "objectWithNull": {
+         "fielWithValue": "ABC"
+       },
+       "toInteger": 10,
+       "toDouble": 10.5,
+       "toLong": 10,
+       "toBoolean": true,
+       "toString": "10.5",
+       "recursivelySquashNulls": {
+         "fielWithValue": "ABC"
+       },
+       "squashNulls": {
+         "fielWithValue": "ABC"
+       },
+       "size": 1
+     }
+   }
+   ```
+
 4. **List/Array**
 
    firstElement, lastElement, elementAt, toList, sort
+
+   **List/Array Function Example**
+
+   input.json
+
+   ```json
+   {
+     "product": {
+       "array": ["c", "t", "m", "a"],
+       "stringField": "123"
+     }
+   }
+   ```
+
+   spec.json
+
+   ```json
+   [
+     {
+       "operation": "modify-overwrite-beta",
+       "spec": {
+         "product": {
+           "firstElement": "=firstElement(@(1,array))",
+           "lastElement": "=lastElement(@(1,array))",
+           "elementAt": "=elementAt(@(1,array),2)",
+           "toList": "=toList(@(1,stringField))",
+           "sort": "=sort(@(1,array))"
+         }
+       }
+     }
+   ]
+   ```
+
+   output.json
+
+   ```json
+   {
+     "product": {
+       "array": ["c", "t", "m", "a"],
+       "stringField": "123",
+       "firstElement": "c",
+       "lastElement": "a",
+       "toList": ["123"],
+       "sort": ["a", "c", "m", "t"]
+     }
+   }
+   ```
 
 

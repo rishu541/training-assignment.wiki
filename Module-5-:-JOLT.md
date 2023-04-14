@@ -23,8 +23,17 @@ Example of JSON representation
 
 Jolt is particularly useful in situations where JSON data needs to be transformed into a different format or structure, such as when integrating with external systems or preparing data for consumption by downstream systems. It provides a way to define complex transformation logic in a simple, human-readable format that can be easily modified and maintained over time.
 
+## Advantages
 
-### Advantages and Disadvantages of JOLT
+- It is easy to use and understand.
+- JOLT provides a wide range of transformation operations allowing you to perform complex data manipulations on JSON data.
+- Active community: Jolt has an active and supportive community of users and contributors, who are constantly working to improve the library and provide support to other developers.
+
+## Disadvantages
+
+- JOLT is not a "stream" based library, so it can't handle large JSON documents efficiently.
+- It increase the work of garbage collector.
+- Error message are not very helpful.
 
 **jq**
 
@@ -954,5 +963,303 @@ JOLT has a set of functions that can be used to manipulate the data in the input
      }
    }
    ```
+
+## Transformations
+
+<details>
+<summary>Mulitpication in JOLT</summary>
+
+JOLT has no function for direct multipication of two numbers, but we can use the inverse to multiply two numbers.
+
+input.json
+
+```json
+{
+  "numbers": {
+    "num1": 2,
+    "num2": 3
+  }
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "numbers": {
+        "inverse": "=divide(1,@(1,num1))",
+        "multiplied": "=divide(@(1,num2),@(1,inverse))"
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "numbers": {
+    "num1": 2,
+    "num2": 3,
+    "inverse": 0.5,
+    "multiplied": 6.0
+  }
+}
+```
+
+</details>
+<details>
+<summary>Convert Map/Object to List/Array</summary>
+
+- <code>$</code> is used to get all the keys of the object and it can be converted to a value.
+
+- <code>@</code> is used ot all the values and it can be converted reassigned to a differnt value here it is <code>value</code>
+
+input.json
+
+```json
+{
+  "ratings": {
+    "Very Bad": 0,
+    "Bad": 1,
+    "Average": 2,
+    "Good": 3,
+    "Very Good ": 4,
+    "Exellent": 5
+  }
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "ratings": {
+        "*": {
+          "$": "Ratings[#2].Title",
+          "@": "Ratings[#2].Value"
+        }
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "Ratings": [
+    {
+      "Title": "Very Bad",
+      "Value": 0
+    },
+    {
+      "Title": "Bad",
+      "Value": 1
+    },
+    {
+      "Title": "Average",
+      "Value": 2
+    },
+    {
+      "Title": "Good",
+      "Value": 3
+    },
+    {
+      "Title": "Very Good ",
+      "Value": 4
+    },
+    {
+      "Title": "Exellent",
+      "Value": 5
+    }
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Convert List/Array to Map/Object</summary>
+input.json
+
+```json
+{
+  "Photos": [
+    {
+      "Id": "327703",
+      "username": "rishu",
+      "Url": "http://bob.com/0001/327703/photo.jpg"
+    },
+    {
+      "Id": "327704",
+      "username": "sinchan",
+      "Url": "http://bob.com/0001/327704/photo.jpg"
+    }
+  ]
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "Photos": {
+        "*": {
+          "Id": "photo-&1-id",
+          "username": "photo-&1-caption",
+          "Url": "photo-&1-url"
+        }
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "photo-0-id" : "327703",
+  "photo-0-caption" : "rishu",
+  "photo-0-url" : "http://bob.com/0001/327703/photo.jpg",
+  "photo-1-id" : "327704",
+  "photo-1-caption" : "sinchan",
+  "photo-1-url" : "http://bob.com/0001/327704/photo.jpg"
+}
+```
+
+</details>
+
+<details>
+<summary>Escaping Characters</summary>
+
+- <code>\\\</code> is used to escape the special characters.
+
+input.json
+
+```json
+{
+  "product": {
+    "@price": 10.5,
+    "quantity^": 10
+  }
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "\\@price": "product.price",
+        "quantity\\^": "product.qunatity"
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "product": {
+    "price": "10.5",
+    "qunatity": "10"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Converting a list of maps to map of maps</summary>
+
+- <code>@</code> in LHS is used to select each element of array.
+- <code>@</code> in RHS is used to get the value of the key.
+
+input.json
+
+```json
+{
+  "cars": [
+    {
+      "name": "BMW",
+      "power": "1700HP"
+    },
+    {
+      "name": "Mercedes",
+      "power": "1400HP"
+    },
+    {
+      "name": "Audi",
+      "power": "1000HP"
+    },
+    {
+      "name": "Ferrari",
+      "power": "1200HP"
+    }
+  ]
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "cars": {
+        "*": {
+          "@": "cars.@(1,name)"
+        }
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "cars": {
+    "BMW": {
+      "name": "BMW",
+      "power": "1700HP"
+    },
+    "Mercedes": {
+      "name": "Mercedes",
+      "power": "1400HP"
+    },
+    "Audi": {
+      "name": "Audi",
+      "power": "1000HP"
+    },
+    "Ferrari": {
+      "name": "Ferrari",
+      "power": "1200HP"
+    }
+  }
+}
+```
+
+</details>
 
 

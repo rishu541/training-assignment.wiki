@@ -1262,4 +1262,71 @@ output.json
 
 </details>
 
+<details>
+<summary>
+Slice a keys from both left and right
+</summary>
+It will require three transformation.
+
+1. Convert keys to value to apply string function.
+2. Apply string function to concat string.
+3. Convert again values to key.
+
+input.json
+
+```json
+{
+  "a-p-x-g": "1",
+  "a-q-y-h": "2"
+}
+```
+
+spec.json
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": {
+        "$": "@0"
+      }
+    }
+  },
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "*": "=substring(@(1,&), 2, 5)"
+    }
+  },
+  {
+    "operation": "shift",
+    "spec": {
+      "*": {
+        "$": "@0"
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```json
+{
+  "p-x": "1",
+  "q-y": "2"
+}
+```
+
+</details>
+
+| WildCard | LHS                                                           | RHS                                                          | Operations                                                                                 |
+| -------- | ------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `*`      | It is used to loop over an array of objects or map of objects | ❌                                                           | `shift`, `remove`, `cardinality`, `modify-default-beta`, `modify-overwrite-beta`,`default` |
+| `$`      | It selects keys also used with `*` to match pattern           | ❌                                                           | `shift`                                                                                   |
+| `&`      | It is  used to selecting subparts of a key when used with `*` | It is used to specify key name instead of explicitly writing | `shift`,`modify-default-beta`, `modify-overwrite-beta`                                     |
+| `@`      | Select the key of each value when used with `*`               | Used to get value                                            | `shift` (LHS and RHS), `modify-overwrite-beta` (RHS) and `modify-overwrite-beta` (RHS).    |
+| `#`      | Used to apply default value or constant value                 | only valid in the context of arrays                          | `shift`                                                                                    |
+| `\|`     | Match multiple input keys                                     | ❌                                                           | `shift`                                                                                    |
 

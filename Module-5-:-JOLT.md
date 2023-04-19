@@ -1321,6 +1321,9 @@ output.json
 
 </details>
 
+
+
+## Table for Reference the wildcards with operations
 | WildCard | LHS                                                           | RHS                                                          | Operations                                                                                 |
 | -------- | ------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | `*`      | It is used to loop over an array of objects or map of objects | ❌                                                           | `shift`, `remove`, `cardinality`, `modify-default-beta`, `modify-overwrite-beta`,`default` |
@@ -1330,3 +1333,7 @@ output.json
 | `#`      | Used to apply default value or constant value                 | only valid in the context of arrays                          | `shift`                                                                                    |
 | `\|`     | Match multiple input keys                                     | ❌                                                           | `shift`                                                                                    |
 
+
+
+## Notes
+### Why JOLT has not API support ?

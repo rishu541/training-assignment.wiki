@@ -1333,7 +1333,3 @@ output.json
 | `#`      | Used to apply default value or constant value                 | only valid in the context of arrays                          | `shift`                                                                                    |
 | `\|`     | Match multiple input keys                                     | ❌                                                           | `shift`                                                                                    |
 
-
-
-## Notes
-### Why JOLT has not API support ?
